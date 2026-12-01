@@ -21,6 +21,8 @@
     --dim: #8a7daa;
     --accent: #3fd1bd;
     --accent-dim: rgba(63,209,189,0.12);
+    --accent-hint: rgba(63,209,189,0.40);   /* border on editable fields */
+    --accent-faint: rgba(63,209,189,0.22);  /* same, quieter, for the dense regions list */
     --blue: #a97bff;
     --blue-dim: rgba(169,123,255,0.14);
     --green: #ff9f45;
@@ -37,8 +39,11 @@
   body { min-height: 100vh; padding: 0; }
 
   .page {
-    max-width: 960px;
+    max-width: 1280px;
     margin: 0 auto;
+    /* Hidden tooltip bubbles can sit past the right edge on narrow screens; clip them
+       so they don't add a sideways scroll. "clip" (not "hidden") keeps sticky working. */
+    overflow-x: clip;
     padding: 48px 24px 80px;
   }
 
@@ -74,7 +79,30 @@
     color: #ffffff;
     margin-bottom: 16px;
   }
-  .section-title.results { margin-top: 48px; }
+
+  /* Two columns: setup on the left, results on the right (2:1) */
+  .layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .results-col {
+    position: sticky;
+    top: 24px;
+  }
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .metrics-grid .span-2 { grid-column: span 2; }
+
+  /* The setup column needs ~760px before its panels overflow, so stack below this */
+  @media (max-width: 1240px) {
+    .layout { grid-template-columns: 1fr; }
+    .results-col { position: static; margin-top: 32px; }
+  }
 
   .subtitle {
     margin-top: 10px;
@@ -89,8 +117,11 @@
     gap: 16px;
   }
 
-  @media (max-width: 640px) {
+  /* Two panels side by side need ~810px; below that, one panel per row */
+  @media (max-width: 860px) {
     .grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
     .regions-grid { grid-template-columns: 1fr !important; }
   }
 
@@ -216,7 +247,7 @@
 
   .field-row input[type=number] {
     background: var(--bg3);
-    border: 0.5px solid var(--border-hi);
+    border: 0.5px solid var(--accent-hint);
     border-radius: var(--radius);
     color: var(--text);
     font-family: var(--mono);
@@ -228,8 +259,10 @@
     transition: border-color 0.15s;
   }
 
-  .field-row input[type=number]:focus {
-    border-color: var(--accent);
+  .field-row input[type=number]:hover,
+  .field-row input[type=number]:focus,
+  #taxSelected:hover {
+    border-color: var(--accent) !important;
   }
 
   .range-row {
@@ -315,10 +348,6 @@
     margin-top: 6px;
   }
 
-  .metrics {
-    margin-bottom: 16px;
-  }
-
   .metric {
     background: var(--bg2);
     border: 0.5px solid var(--border);
@@ -388,7 +417,7 @@
 
   .region-row input[type=number] {
     background: var(--bg3);
-    border: 0.5px solid var(--border);
+    border: 0.5px solid var(--accent-faint);
     border-radius: 6px;
     color: var(--text);
     font-family: var(--mono);
@@ -400,6 +429,7 @@
     transition: border-color 0.15s;
   }
 
+  .region-row input[type=number]:hover { border-color: var(--accent-hint); }
   .region-row input[type=number]:focus { border-color: var(--accent); }
 
   .table-wrap {
@@ -474,6 +504,11 @@
     <p class="subtitle">Estimate global earnings with regional PPP pricing, Steam's cut, and custom revenue splits between IP holders / publishers and dev studios.</p>
   </header>
 
+  <div class="layout">
+
+  <!-- Left column: setup -->
+  <div class="setup-col">
+
   <h2 class="section-title">Setup</h2>
 
   <!-- Config row -->
@@ -536,7 +571,7 @@
       <div>
         <div style="margin-bottom:10px;position:relative;" id="taxDropdownWrap">
           <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px;" id="taxCountryLabel">Country of incorporation</label>
-          <div id="taxSelected" onclick="toggleTaxDropdown()" style="background:var(--bg3);border:0.5px solid var(--border-hi);border-radius:var(--radius);color:var(--text);font-family:var(--mono);font-size:12px;padding:7px 10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;">
+          <div id="taxSelected" onclick="toggleTaxDropdown()" style="background:var(--bg3);border:0.5px solid var(--accent-hint);transition:border-color 0.15s;border-radius:var(--radius);color:var(--text);font-family:var(--mono);font-size:12px;padding:7px 10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;">
             <span id="taxSelectedLabel">— Select country —</span>
             <span id="taxChevron" style="font-size:10px;color:var(--dim);transition:transform 0.2s;">▼</span>
           </div>
@@ -629,9 +664,15 @@
 
   </div>
 
-  <!-- Summary metrics (results, after all the settings) -->
-  <h2 class="section-title results">Results</h2>
-  <div class="metrics" id="metrics"></div>
+  </div>
+
+  <!-- Right column: results, stays in view while scrolling the setup -->
+  <div class="results-col">
+    <h2 class="section-title">Results</h2>
+    <div id="metrics"></div>
+  </div>
+
+  </div>
 
   <footer>
     <p style="margin-bottom:16px;"><strong style="color:var(--muted);">Disclaimer:</strong> Unit sales projections are illustrative estimates based on approximate Steam player-share ratios. They are not predictions and will vary significantly by genre, localization, marketing, and timing. Regional prices follow Valve's 2026 "multi-variable" recommendations, converted to USD. Tax figures are simplified estimates — actual liability depends on expenses, profit margins, and local rules. This tool is for planning purposes only.</p>
@@ -1111,7 +1152,7 @@ function calc() {
 
   const hasTax = taxRate > 0;
   document.getElementById('metrics').innerHTML = `
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px;">
+    <div class="metrics-grid">
       <div class="metric">
         <div class="metric-label">Total units sold</div>
         <div class="metric-val">${totalUnits.toLocaleString()}</div>
@@ -1132,9 +1173,7 @@ function calc() {
         <div class="metric-val muted">${hasTax ? fmt(totalTax) : '—'}</div>
         <div class="metric-sub">${hasTax ? 'on dev net' : 'select country'}</div>
       </div>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px;">
-      <div class="metric">
+      <div class="metric span-2">
         <div class="metric-label">Total dev net</div>
         <div class="metric-val">${fmt(hasTax ? totalDevNetAfterTax : totalDevNet)}</div>
         <div class="metric-sub">${hasTax ? 'after Steam + tax' : 'after Steam cut'}</div>
