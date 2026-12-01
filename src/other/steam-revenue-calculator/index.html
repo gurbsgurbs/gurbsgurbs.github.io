@@ -6,33 +6,33 @@
 <title>Steam Revenue Calculator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=National+Park:wght@400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg: #0d0d0f;
-    --bg2: #141416;
-    --bg3: #1a1a1e;
-    --border: rgba(255,255,255,0.07);
-    --border-hi: rgba(255,255,255,0.14);
-    --text: #f0efe8;
-    --muted: #b0aea6;
-    --dim: #7a7870;
-    --accent: #c8f04a;
-    --accent-dim: rgba(200,240,74,0.12);
-    --blue: #a78bfa;
-    --blue-dim: rgba(167,139,250,0.12);
-    --green: #fbbf24;
-    --green-dim: rgba(251,191,36,0.12);
-    --red: #f06060;
-    --mono: 'Roboto Mono', monospace;
-    --display: 'Roboto', sans-serif;
+    --bg: #120c1c;
+    --bg2: #1b1428;
+    --bg3: #241a38;
+    --border: rgba(191,162,234,0.12);
+    --border-hi: rgba(191,162,234,0.24);
+    --text: #e6defa;
+    --muted: #b8abd4;
+    --dim: #8a7daa;
+    --accent: #3fd1bd;
+    --accent-dim: rgba(63,209,189,0.12);
+    --blue: #a97bff;
+    --blue-dim: rgba(169,123,255,0.14);
+    --green: #ff9f45;
+    --green-dim: rgba(255,159,69,0.14);
+    --red: #ff7a8a;
+    --mono: 'JetBrains Mono', Consolas, monospace;
+    --display: 'National Park', 'Segoe UI', sans-serif;
     --radius: 10px;
     --radius-lg: 16px;
   }
 
-  html { background: var(--bg); color: var(--text); font-family: var(--mono); font-size: 14px; line-height: 1.6; }
+  html { background: var(--bg); color: var(--text); font-family: var(--display); font-size: 14px; line-height: 1.6; font-variant-numeric: tabular-nums; }
 
   body { min-height: 100vh; padding: 0; }
 
@@ -59,14 +59,12 @@
 
   h1 {
     font-family: var(--display);
-    font-size: clamp(28px, 5vw, 48px);
+    font-size: clamp(32px, 6.5vw, 60px);
     font-weight: 800;
     letter-spacing: -0.02em;
-    color: var(--text);
+    color: #ffffff;
     line-height: 1.1;
   }
-
-  h1 span { color: var(--accent); }
 
   .subtitle {
     margin-top: 10px;
@@ -94,6 +92,94 @@
   }
 
   .panel-full { grid-column: 1 / -1; }
+
+  /* Info tooltip: hover or keyboard focus shows the bubble */
+  .tip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px; height: 14px;
+    margin-left: 6px;
+    border-radius: 50%;
+    border: 1px solid var(--dim);
+    color: var(--muted);
+    font-family: var(--display);
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: 0;
+    line-height: 1;
+    cursor: help;
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+  .tip:hover, .tip:focus { border-color: var(--accent); color: var(--accent); outline: none; }
+  /* Hidden state sits slightly lower; showing slides it up while fading in,
+     hiding plays the same transition backwards (fades out sliding down). */
+  .tip-bubble {
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 6px;
+    transition: opacity 0.18s ease, translate 0.18s ease, visibility 0s linear 0.18s;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 260px;
+    padding: 10px 12px;
+    background: var(--bg3);
+    border: 0.5px solid var(--border-hi);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgba(10,6,18,0.6);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: left;
+    z-index: 200;
+  }
+  .tip.tip-right .tip-bubble { left: auto; right: -6px; transform: none; }
+  .tip.tip-left .tip-bubble { left: -6px; transform: none; }
+  .tip:hover .tip-bubble, .tip:focus .tip-bubble {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+    transition: opacity 0.18s ease, translate 0.18s ease, visibility 0s;
+  }
+
+  .sources-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .sources-head h2 { font-size: 15px; font-weight: 600; color: var(--text); }
+  .sources-head .checked { font-size: 13px; color: var(--muted); }
+  .src-title { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
+  .src-link { display: block; color: var(--muted); font-size: 12px; text-decoration: none; margin-bottom: 4px; }
+  .src-link:hover { color: var(--accent); }
+
+  .seg {
+    display: inline-flex;
+    background: var(--bg3);
+    border: 0.5px solid var(--border-hi);
+    border-radius: 8px;
+    padding: 2px;
+  }
+  .seg button {
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: var(--muted);
+    font-family: var(--display);
+    font-size: 12px;
+    padding: 4px 12px;
+    cursor: pointer;
+  }
+  .seg button.on { background: var(--accent-dim); color: var(--accent); }
 
   .panel-label {
     font-size: 13px;
@@ -158,7 +244,7 @@
     background: linear-gradient(to right, var(--accent) var(--pct), var(--bg3) var(--pct));
   }
 
-  .range-row input[type=range]::-webkit-slider-thumb {
+  input[type=range]::-webkit-slider-thumb {
     appearance: none;
     width: 16px; height: 16px;
     border-radius: 50%;
@@ -167,7 +253,7 @@
     cursor: pointer;
   }
 
-  .range-row input[type=range]::-moz-range-thumb {
+  input[type=range]::-moz-range-thumb {
     width: 16px; height: 16px;
     border-radius: 50%;
     background: var(--accent);
@@ -230,9 +316,9 @@
     padding: 16px 18px;
   }
 
-  .metric.accent-border { border-color: rgba(200,240,74,0.3); }
-  .metric.blue-border { border-color: rgba(167,139,250,0.4); }
-  .metric.green-border { border-color: rgba(251,191,36,0.4); }
+  .metric.accent-border { border-color: rgba(63,209,189,0.35); }
+  .metric.blue-border { border-color: rgba(169,123,255,0.5); }
+  .metric.green-border { border-color: rgba(255,159,69,0.5); }
 
   .metric-label {
     font-size: 10px;
@@ -383,7 +469,7 @@
 <div class="page fade-in">
 
   <header>
-<h1>Steam <span>Revenue</span><br>Calculator</h1>
+    <h1>Steam Revenue Calculator</h1>
     <p class="subtitle">Estimate global earnings with regional PPP pricing, Steam's cut, and custom revenue splits between IP holders / publishers and dev studios.</p>
   </header>
 
@@ -397,7 +483,7 @@
     <div class="panel">
       <div class="panel-label">Pricing &amp; platform</div>
       <div class="field-row">
-        <label>Base price (USD / EUR)</label>
+        <label>Base price (USD)</label>
         <input type="number" id="basePrice" value="10" min="0.5" max="200" step="0.5" oninput="calc()">
       </div>
       <div class="range-row" style="margin-top:14px;">
@@ -432,6 +518,79 @@
       </div>
     </div>
 
+  </div>
+
+  <!-- Tax panel -->
+  <div class="panel panel-full" style="margin-bottom:16px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+      <div class="panel-label" style="margin-bottom:0;">Income tax — where you're based</div>
+      <div style="display:flex;align-items:center;">
+      <div class="seg" role="group" aria-label="Seller type">
+        <button id="entCompany" class="on" onclick="setTaxEntity('company')">Company</button>
+        <button id="entIndividual" onclick="setTaxEntity('individual')">Individual</button>
+      </div>
+      <span class="tip tip-right" tabindex="0">i<span class="tip-bubble"><b>Company:</b> you sell through a registered business. Its profit pays corporate tax, and moving money to yourself (salary, dividends) can be taxed again.<br><br><b>Individual:</b> you sell as a sole trader or self-employed person. Personal income tax and social contributions apply directly.<br><br>Which one is cheaper depends a lot on the country and how much you earn.</span></span>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 32px;">
+      <div>
+        <div style="margin-bottom:10px;position:relative;" id="taxDropdownWrap">
+          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px;" id="taxCountryLabel">Country of incorporation</label>
+          <div id="taxSelected" onclick="toggleTaxDropdown()" style="background:var(--bg3);border:0.5px solid var(--border-hi);border-radius:var(--radius);color:var(--text);font-family:var(--mono);font-size:12px;padding:7px 10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;">
+            <span id="taxSelectedLabel">— Select country —</span>
+            <span id="taxChevron" style="font-size:10px;color:var(--dim);transition:transform 0.2s;">▼</span>
+          </div>
+          <div id="taxDropdown" style="display:none;position:absolute;z-index:100;top:calc(100% + 4px);left:0;right:0;background:var(--bg2);border:0.5px solid var(--border-hi);border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 24px rgba(10,6,18,0.6);">
+            <div style="padding:8px;">
+              <input id="taxSearch" type="text" placeholder="Search country…" oninput="filterTax()" autocomplete="off"
+                style="width:100%;background:var(--bg3);border:0.5px solid var(--border-hi);border-radius:6px;color:var(--text);font-family:var(--mono);font-size:12px;padding:6px 10px;outline:none;">
+            </div>
+            <div id="taxList" style="max-height:220px;overflow-y:auto;padding:0 4px 6px;"></div>
+          </div>
+        </div>
+        <div class="field-row">
+          <label style="color:var(--dim);font-size:11px;">Tax applies to</label>
+          <span id="taxAppliesTo" style="font-size:11px;color:var(--muted);text-align:right;"></span>
+        </div>
+        <div id="taxNote" style="font-size:11px;color:var(--dim);margin-top:8px;line-height:1.5;border-left:2px solid var(--border-hi);padding-left:10px;"></div>
+      </div>
+      <div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <span style="font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:0.08em;"><span id="taxRateLabel">Corporate income tax</span><span class="tip tip-left" tabindex="0">i<span class="tip-bubble" id="taxRateTip"></span></span></span>
+            <span id="taxCitRate" style="font-size:18px;font-weight:500;color:var(--text);"></span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <span style="font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:0.08em;">VAT / GST<span class="tip tip-left" tabindex="0">i<span class="tip-bubble">Sales tax added to the price players pay in that country. On Steam, Valve collects and pays VAT/GST in most countries, so it isn't a cost to you. Shown for reference.</span></span></span>
+            <span id="taxVat" style="font-size:13px;color:var(--muted);"></span>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <span style="font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:0.08em;">Effective rate used<span class="tip tip-left" tabindex="0">i<span class="tip-bubble">The share of your earnings the calculator takes as tax. The default is a rough estimate for a small studio (Company) or a self-employed dev earning about $50k a year, including social contributions (Individual). Drag the slider to use your own rate.<br><br>Real tax depends on your expenses, profit and local rules. Non-US sellers may also have US tax withheld on US sales, depending on tax treaties.</span></span></span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button id="taxResetBtn" onclick="resetTaxSlider()" style="display:none;background:transparent;border:0.5px solid var(--dim);color:var(--muted);font-family:var(--mono);font-size:10px;padding:3px 8px;border-radius:5px;cursor:pointer;">↩ Reset</button>
+              <span id="taxSliderVal" style="font-size:16px;font-weight:500;color:var(--text);min-width:42px;text-align:right;">—</span>
+            </div>
+          </div>
+          <input type="range" id="taxSlider" min="0" max="100" value="0" step="1" oninput="onTaxSlider()"
+            style="width:100%;appearance:none;height:3px;border-radius:2px;outline:none;cursor:pointer;background:var(--bg3);">
+        </div>
+
+        <div style="margin-top:14px;background:var(--bg3);border-radius:var(--radius);padding:12px 14px;">
+          <div style="font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">Estimated tax on dev net</div>
+          <div style="display:flex;justify-content:space-between;">
+            <span style="font-size:11px;color:var(--muted);">IP / Publisher share after tax</span>
+            <span id="taxIpNet" style="font-size:13px;font-weight:500;color:var(--blue);"></span>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:4px;">
+            <span style="font-size:11px;color:var(--muted);">Dev studio share after tax</span>
+            <span id="taxDevNet" style="font-size:13px;font-weight:500;color:var(--green);"></span>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Regions + breakdown -->
@@ -470,191 +629,289 @@
 
   </div>
 
-  <!-- Tax panel -->
-  <div class="panel panel-full" style="margin-top:16px;margin-bottom:16px;">
-    <div class="panel-label">Corporate tax — company jurisdiction</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 32px;">
-      <div>
-        <div style="margin-bottom:10px;position:relative;" id="taxDropdownWrap">
-          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px;">Country of incorporation</label>
-          <div id="taxSelected" onclick="toggleTaxDropdown()" style="background:var(--bg3);border:0.5px solid var(--border-hi);border-radius:var(--radius);color:var(--text);font-family:var(--mono);font-size:12px;padding:7px 10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;">
-            <span id="taxSelectedLabel">— Select country —</span>
-            <span id="taxChevron" style="font-size:10px;color:var(--dim);transition:transform 0.2s;">▼</span>
-          </div>
-          <div id="taxDropdown" style="display:none;position:absolute;z-index:100;top:calc(100% + 4px);left:0;right:0;background:var(--bg2);border:0.5px solid var(--border-hi);border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.5);">
-            <div style="padding:8px;">
-              <input id="taxSearch" type="text" placeholder="Search country…" oninput="filterTax()" autocomplete="off"
-                style="width:100%;background:var(--bg3);border:0.5px solid var(--border-hi);border-radius:6px;color:var(--text);font-family:var(--mono);font-size:12px;padding:6px 10px;outline:none;">
-            </div>
-            <div id="taxList" style="max-height:220px;overflow-y:auto;padding:0 4px 6px;"></div>
-          </div>
-        </div>
-        <div class="field-row">
-          <label style="color:var(--dim);font-size:11px;">Tax applies to</label>
-          <span id="taxAppliesTo" style="font-size:11px;color:var(--muted);text-align:right;"></span>
-        </div>
-        <div id="taxNote" style="font-size:11px;color:var(--dim);margin-top:8px;line-height:1.5;border-left:2px solid var(--border-hi);padding-left:10px;"></div>
-      </div>
-      <div>
-        <div style="display:flex;flex-direction:column;gap:8px;">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;">
-            <span style="font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:0.08em;">Corporate income tax</span>
-            <span id="taxCitRate" style="font-size:18px;font-weight:500;color:var(--text);"></span>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:baseline;">
-            <span style="font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:0.08em;">VAT / GST (sales, not your cost)</span>
-            <span id="taxVat" style="font-size:13px;color:var(--muted);"></span>
-          </div>
-        </div>
-
-        <div style="margin-top:16px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-            <span style="font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:0.08em;">Effective rate used</span>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <button id="taxResetBtn" onclick="resetTaxSlider()" style="display:none;background:transparent;border:0.5px solid var(--dim);color:var(--muted);font-family:var(--mono);font-size:10px;padding:3px 8px;border-radius:5px;cursor:pointer;">↩ Reset</button>
-              <span id="taxSliderVal" style="font-size:16px;font-weight:500;color:var(--text);min-width:42px;text-align:right;">—</span>
-            </div>
-          </div>
-          <input type="range" id="taxSlider" min="0" max="100" value="0" step="1" oninput="onTaxSlider()"
-            style="width:100%;appearance:none;height:3px;border-radius:2px;outline:none;cursor:pointer;background:var(--bg3);">
-        </div>
-
-        <div style="margin-top:14px;background:var(--bg3);border-radius:var(--radius);padding:12px 14px;">
-          <div style="font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">Estimated tax on dev net</div>
-          <div style="display:flex;justify-content:space-between;">
-            <span style="font-size:11px;color:var(--muted);">IP / Publisher share after tax</span>
-            <span id="taxIpNet" style="font-size:13px;font-weight:500;color:var(--blue);"></span>
-          </div>
-          <div style="display:flex;justify-content:space-between;margin-top:4px;">
-            <span style="font-size:11px;color:var(--muted);">Dev studio share after tax</span>
-            <span id="taxDevNet" style="font-size:13px;font-weight:500;color:var(--green);"></span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <p style="font-size:10px;color:var(--dim);margin-top:12px;line-height:1.6;">⚠ Tax figures are simplified estimates for planning purposes only. Actual liability depends on deductible expenses, profit margins, local rules, transfer pricing, and your accountant's advice. VAT/GST on digital goods is typically collected and remitted by Steam (Valve) — it is not an additional cost to you.</p>
-  </div>
-
   <footer>
-    <p style="margin-bottom:16px;"><strong style="color:var(--muted);">Disclaimer:</strong> Unit sales projections are illustrative estimates based on approximate Steam market share ratios. They are not predictions and will vary significantly by genre, localization, marketing, and timing. Tax figures are simplified estimates — actual liability depends on expenses, profit margins, and local rules. This tool is for planning purposes only.</p>
+    <p style="margin-bottom:16px;"><strong style="color:var(--muted);">Disclaimer:</strong> Unit sales projections are illustrative estimates based on approximate Steam player-share ratios. They are not predictions and will vary significantly by genre, localization, marketing, and timing. Regional prices follow Valve's 2026 "multi-variable" recommendations, converted to USD. Tax figures are simplified estimates — actual liability depends on expenses, profit margins, and local rules. This tool is for planning purposes only.</p>
 
-    <div style="border-top:0.5px solid var(--border);padding-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px 32px;">
-      <div>
-        <div style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px;">Regional unit proportions</div>
-        <a href="https://www.gamediscover.co" target="_blank" rel="noopener" style="display:block;color:var(--muted);font-size:12px;text-decoration:none;margin-bottom:4px;">↗ GameDiscoverCo — Steam market geography data</a>
-        <a href="https://store.steampowered.com/charts" target="_blank" rel="noopener" style="display:block;color:var(--muted);font-size:12px;text-decoration:none;">↗ Steam Charts — top sellers by region</a>
+    <div style="border-top:0.5px solid var(--border);padding-top:16px;">
+      <div class="sources-head">
+        <h2>Sources</h2>
+        <span class="checked">Data last checked: December 2026</span>
       </div>
-      <div>
-        <div style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px;">Regional price differences</div>
-        <a href="https://partner.steamgames.com/doc/store/pricing/recommendations" target="_blank" rel="noopener" style="display:block;color:var(--muted);font-size:12px;text-decoration:none;margin-bottom:4px;">↗ Steamworks — official pricing recommendations</a>
-        <a href="https://www.steamdb.info/currencies/" target="_blank" rel="noopener" style="display:block;color:var(--muted);font-size:12px;text-decoration:none;">↗ SteamDB — currency & regional price tracker</a>
-      </div>
-      <div>
-        <div style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px;">Corporate tax estimates</div>
-        <a href="https://taxsummaries.pwc.com" target="_blank" rel="noopener" style="display:block;color:var(--muted);font-size:12px;text-decoration:none;margin-bottom:4px;">↗ PwC Worldwide Tax Summaries</a>
-        <a href="https://www.oecd.org/tax/tax-policy/tax-database/" target="_blank" rel="noopener" style="display:block;color:var(--muted);font-size:12px;text-decoration:none;margin-bottom:4px;">↗ OECD Corporate Tax Statistics</a>
-        <a href="https://taxfoundation.org/data/all/global/corporate-tax-rates-by-country/" target="_blank" rel="noopener" style="display:block;color:var(--muted);font-size:12px;text-decoration:none;">↗ Tax Foundation — global corporate tax rates</a>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px 32px;">
+        <div>
+          <div class="src-title">Regional unit proportions</div>
+          <a class="src-link" href="https://newsletter.gamediscover.co/p/whats-the-country-split-for-players" target="_blank" rel="noopener">↗ GameDiscoverCo — country split for Steam players</a>
+          <a class="src-link" href="https://gameworldobserver.com/2024/08/07/steam-top-countries-us-china-russia-hit-games" target="_blank" rel="noopener">↗ Game World Observer — top Steam countries</a>
+          <a class="src-link" href="https://store.steampowered.com/charts" target="_blank" rel="noopener">↗ Steam Charts — top sellers by region</a>
+        </div>
+        <div>
+          <div class="src-title">Regional prices</div>
+          <a class="src-link" href="https://partner.steamgames.com/doc/store/pricing/recommendations" target="_blank" rel="noopener">↗ Steamworks — official pricing recommendations</a>
+          <a class="src-link" href="https://blog.playio.co/steam-regional-pricing-guide" target="_blank" rel="noopener">↗ Playio — Valve's 2026 recommendations by method</a>
+          <a class="src-link" href="https://newsletter.gamediscover.co/p/does-steam-have-its-regional-pricing" target="_blank" rel="noopener">↗ GameDiscoverCo — are Steam's recommendations right?</a>
+          <a class="src-link" href="https://www.steamdb.info/currencies/" target="_blank" rel="noopener">↗ SteamDB — currency &amp; regional price tracker</a>
+        </div>
+        <div>
+          <div class="src-title">Tax rates</div>
+          <a class="src-link" href="https://taxfoundation.org/data/all/eu/corporate-income-tax-rates-europe/" target="_blank" rel="noopener">↗ Tax Foundation — 2026 corporate rates in Europe</a>
+          <a class="src-link" href="https://taxfoundation.org/data/all/global/corporate-tax-rates-by-country-2025/" target="_blank" rel="noopener">↗ Tax Foundation — corporate rates by country</a>
+          <a class="src-link" href="https://www.bdo.global/en-gb/insights/tax/world-wide-tax/international-corporate-and-withholding-tax-changes-for-2026" target="_blank" rel="noopener">↗ BDO — corporate tax changes for 2026</a>
+          <a class="src-link" href="https://taxsummaries.pwc.com" target="_blank" rel="noopener">↗ PwC — Worldwide Tax Summaries (individual &amp; corporate)</a>
+          <a class="src-link" href="https://hellotax.com/blog/vat-rates-in-europe/" target="_blank" rel="noopener">↗ hellotax — VAT rates in Europe 2026</a>
+          <a class="src-link" href="https://www.oecd.org/tax/tax-policy/tax-database/" target="_blank" rel="noopener">↗ OECD — Tax Database</a>
+        </div>
       </div>
     </div>
-    <div style="border-top:0.5px solid var(--border);padding-top:14px;margin-top:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-      <span style="font-size:11px;color:var(--dim);">Made by <a href="https://gurbsgurbs.com" target="_blank" rel="noopener" style="color:var(--dim);text-decoration:underline;text-underline-offset:3px;">Gurbs</a>, built with <a href="https://claude.ai" target="_blank" rel="noopener" style="color:var(--dim);text-decoration:underline;text-underline-offset:3px;">Claude</a> by Anthropic — figures are estimates only, not financial or legal advice.</span>
+    <div style="border-top:0.5px solid var(--border);padding-top:14px;margin-top:16px;">
+      <span style="font-size:11px;color:var(--dim);">Made by <a href="https://gurbsgurbs.com" target="_blank" rel="noopener" style="color:var(--dim);text-decoration:underline;text-underline-offset:3px;">Gurbs</a>, built with <a href="https://claude.ai" target="_blank" rel="noopener" style="color:var(--dim);text-decoration:underline;text-underline-offset:3px;">Claude</a> — figures are estimates only, not financial or legal advice.</span>
     </div>
   </footer>
 
 </div>
 
 <script>
+// pct: regional price as a share of the US price, in USD terms.
+// From Valve's "multi-variable" recommendations (March 2026 update, $19.99 tier, Oct 2026 data).
+// Australia isn't in that sample, so it keeps the older estimate.
 const REGIONS = [
   { key:'us',   name:'US / Canada',       pct:1.00 },
-  { key:'eu',   name:'W. Europe (EUR)',    pct:1.00 },
-  { key:'gb',   name:'UK (GBP)',           pct:1.00 },
+  { key:'eu',   name:'W. Europe (EUR)',    pct:1.08 },
+  { key:'gb',   name:'UK (GBP)',           pct:1.05 },
   { key:'au',   name:'Australia',          pct:0.90 },
-  { key:'cn',   name:'China',              pct:0.63 },
-  { key:'br',   name:'Brazil',             pct:0.45 },
-  { key:'ru',   name:'CIS / Russia',       pct:0.50 },
-  { key:'la',   name:'Latin America',      pct:0.35 },
-  { key:'sea',  name:'SE Asia',            pct:0.40 },
-  { key:'pl',   name:'Poland',             pct:0.65 },
-  { key:'in',   name:'India',              pct:0.30 },
-  { key:'mena', name:'MENA',               pct:0.50 },
+  { key:'cn',   name:'China',              pct:0.47 },
+  { key:'br',   name:'Brazil',             pct:0.64 },
+  { key:'ru',   name:'CIS / Russia',       pct:0.52 },
+  { key:'la',   name:'Latin America',      pct:0.52 },
+  { key:'sea',  name:'SE Asia',            pct:0.52 },
+  { key:'pl',   name:'Poland',             pct:1.04 },
+  { key:'in',   name:'India',              pct:0.55 },
+  { key:'mena', name:'MENA',               pct:0.62 },
 ];
-const REGION_RATIOS = { us:1.000, eu:0.750, gb:0.300, au:0.150, cn:0.375, br:0.200, ru:0.150, la:0.100, sea:0.200, pl:0.100, in:0.125, mena:0.075 };
+// Units sold per region relative to US / Canada (used by "Recalc from US").
+// Rough estimate from GameDiscoverCo's country split of Steam players for games launched since 2021.
+const REGION_RATIOS = { us:1.000, eu:0.580, gb:0.190, au:0.070, cn:0.470, br:0.120, ru:0.220, la:0.110, sea:0.120, pl:0.100, in:0.030, mena:0.080 };
 const DEFAULT_US = 1000;
 const DEFAULT_UNITS = Object.fromEntries(Object.entries(REGION_RATIOS).map(([k,v]) => [k, Math.round(DEFAULT_US * v)]));
 
+// Each country has two profiles, read by the Company / Individual toggle.
+//   rate: headline rate (corporate income tax, or top personal income tax rate)
+//   eff:  rough effective rate a small indie studio / self-employed dev might pay,
+//         used as the slider default (individual: at ~$50k/yr, incl. social contributions)
+// Data last checked: December 2026.
 const TAX_COUNTRIES = [
-  { name:'— Select country —', flag:'', cit:null, eff:null, vat:null, appliesTo:'', note:'' },
+  { name:'— Select country —', flag:'', vat:null, company:null, individual:null },
   // Europe
-  { name:'Albania', flag:'🇦🇱', cit:15, eff:14, vat:20, appliesTo:'Corporate profits', note:'15% flat rate. Small market with growing tech sector.' },
-  { name:'Austria', flag:'🇦🇹', cit:23, eff:21, vat:20, appliesTo:'Corporate profits', note:'Rate reduced from 25% to 23% in 2024. R&D premium of 14% on qualifying expenditure.' },
-  { name:'Belgium', flag:'🇧🇪', cit:25, eff:20, vat:21, appliesTo:'Corporate profits', note:'Innovation Income Deduction allows 85% deduction on qualifying IP income — effective rate on IP revenue as low as 3.75%.' },
-  { name:'Bosnia & Herzegovina', flag:'🇧🇦', cit:10, eff:10, vat:17, appliesTo:'Corporate profits', note:'10% flat rate, one of the lowest in Europe. Developing business environment.' },
-  { name:'Bulgaria', flag:'🇧🇬', cit:10, eff:9, vat:20, appliesTo:'Corporate profits', note:'10% flat rate, one of the lowest in the EU. Low cost base for dev studios.' },
-  { name:'Croatia', flag:'🇭🇷', cit:18, eff:16, vat:25, appliesTo:'Corporate profits', note:'10% reduced rate for small companies (revenue under HRK 7.5M). EU member since 2013.' },
-  { name:'Cyprus', flag:'🇨🇾', cit:12.5, eff:2.5, vat:19, appliesTo:'Corporate profits', note:'IP Box regime offers 80% exemption on qualifying IP income — effective rate as low as 2.5% on game revenue. Popular for IP holding companies.' },
-  { name:'Czech Republic', flag:'🇨🇿', cit:21, eff:20, vat:21, appliesTo:'Corporate profits', note:'21% rate since 2024. R&D super-deduction of 110–200% available. Growing game dev scene.' },
-  { name:'Denmark', flag:'🇩🇰', cit:22, eff:21, vat:25, appliesTo:'Corporate profits', note:'22% flat rate. Participation exemption on dividends and capital gains from subsidiary shares.' },
-  { name:'Estonia', flag:'🇪🇪', cit:0, eff:0, vat:22, appliesTo:'Distributed profits only (0% on retained earnings)', note:'Unique system: profits taxed only when distributed as dividends. Undistributed reinvested profits are not taxed — very attractive for indie studios.' },
-  { name:'Finland', flag:'🇫🇮', cit:20, eff:19, vat:25.5, appliesTo:'Corporate profits', note:'20% flat rate. R&D incentive scheme with 50% additional deduction on qualifying expenses (introduced 2023).' },
-  { name:'France', flag:'🇫🇷', cit:25, eff:25, vat:20, appliesTo:'Corporate profits', note:'Standard 25% rate. Generous Video Game Tax Credit (Crédit d\'impôt jeu vidéo) offsets 30% of eligible development costs.' },
-  { name:'Germany', flag:'🇩🇪', cit:15, eff:30, vat:19, appliesTo:'Corporate profits (+ trade tax)', note:'Federal CIT 15%, but local trade tax (Gewerbesteuer) adds ~14–17%, bringing combined rate to ~29–33% depending on municipality.' },
-  { name:'Greece', flag:'🇬🇷', cit:22, eff:21, vat:24, appliesTo:'Corporate profits', note:'22% standard rate. Various investment incentives available for tech companies.' },
-  { name:'Hungary', flag:'🇭🇺', cit:9, eff:9, vat:27, appliesTo:'Corporate profits', note:'Lowest CIT in the EU at 9%. However, highest VAT in the world at 27%.' },
-  { name:'Iceland', flag:'🇮🇸', cit:20, eff:19, vat:24, appliesTo:'Corporate profits', note:'20% flat rate. Strong IP protection framework.' },
-  { name:'Ireland', flag:'🇮🇪', cit:12.5, eff:10, vat:23, appliesTo:'Corporate profits', note:'12.5% rate on trading income. Extensive tax treaties; popular EU tech hub. R&D credits reduce effective rate further.' },
-  { name:'Italy', flag:'🇮🇹', cit:24, eff:27, vat:22, appliesTo:'Corporate profits (+ IRAP)', note:'24% IRES + 3.9% IRAP regional tax applied even without profit. Patent Box regime available for IP income.' },
-  { name:'Latvia', flag:'🇱🇻', cit:0, eff:0, vat:21, appliesTo:'Distributed profits only', note:'Similar to Estonia: 0% on retained earnings, 20% on distributed profits. Good for reinvesting studio revenue.' },
-  { name:'Lithuania', flag:'🇱🇹', cit:15, eff:13, vat:21, appliesTo:'Corporate profits', note:'15% standard; 5% reduced rate for small companies. Growing Baltic tech scene.' },
-  { name:'Luxembourg', flag:'🇱🇺', cit:17, eff:24, vat:17, appliesTo:'Corporate profits (+ municipal)', note:'17% CIT but municipal business tax adds ~7%. IP regime provides 80% exemption on qualifying IP income. Lowest VAT in EU.' },
-  { name:'Malta', flag:'🇲🇹', cit:35, eff:5, vat:18, appliesTo:'Corporate profits (refund system)', note:'Nominal 35%, but full imputation system with shareholder refunds gives effective ~5% for non-residents. Popular for IP holding.' },
-  { name:'Montenegro', flag:'🇲🇪', cit:9, eff:9, vat:21, appliesTo:'Corporate profits', note:'9% flat rate — one of the lowest in Europe. EU candidate country.' },
-  { name:'Netherlands', flag:'🇳🇱', cit:19, eff:17, vat:21, appliesTo:'Corporate profits', note:'19% on first €200k, 25.8% above. Innovation Box regime can lower effective rate to ~9% on IP-related income.' },
-  { name:'Norway', flag:'🇳🇴', cit:22, eff:21, vat:25, appliesTo:'Corporate profits', note:'22% flat rate. Generous SkatteFUNN R&D tax credit of 19–20% of qualifying costs.' },
-  { name:'Poland', flag:'🇵🇱', cit:19, eff:16, vat:23, appliesTo:'Corporate profits', note:'19% standard; 9% for small taxpayers (revenue below €2M). Game Tax Relief offers 50% deduction on qualifying development costs.' },
-  { name:'Portugal', flag:'🇵🇹', cit:21, eff:19, vat:23, appliesTo:'Corporate profits', note:'21% standard; 17% for SMEs on first €50k. SIFIDE II R&D tax credit up to 82.5% on incremental R&D spend.' },
-  { name:'Romania', flag:'🇷🇴', cit:16, eff:15, vat:19, appliesTo:'Corporate profits', note:'16% standard rate; 1% micro-enterprise tax on revenue (for companies under €500k). Growing IT sector with salary tax exemptions for developers.' },
-  { name:'Serbia', flag:'🇷🇸', cit:15, eff:14, vat:20, appliesTo:'Corporate profits', note:'15% flat rate. IP Box regime offers 80% deduction on qualifying IP income. Developer salaries eligible for tax incentives.' },
-  { name:'Slovakia', flag:'🇸🇰', cit:21, eff:19, vat:20, appliesTo:'Corporate profits', note:'21% standard rate; 15% for small companies. R&D super-deduction of 200% available.' },
-  { name:'Slovenia', flag:'🇸🇮', cit:19, eff:17, vat:22, appliesTo:'Corporate profits', note:'19% flat rate. R&D tax relief of 100% available on qualifying expenses.' },
-  { name:'Spain', flag:'🇪🇸', cit:25, eff:23, vat:21, appliesTo:'Corporate profits', note:'25% standard rate. R&D deductions up to 25–42%. Beckham Law for foreign employees. Canary Islands offer 4% rate.' },
-  { name:'Sweden', flag:'🇸🇪', cit:20.6, eff:19, vat:25, appliesTo:'Corporate profits', note:'20.6% flat rate. No capital gains tax on shares held for business purposes (näringsbetingade andelar).' },
-  { name:'Switzerland', flag:'🇨🇭', cit:8.5, eff:19, vat:8.1, appliesTo:'Corporate profits (federal + cantonal)', note:'Federal rate 8.5%; combined with cantonal/communal taxes reaches ~12–21% depending on canton. Zug and Nidwalden are popular for low rates.' },
-  { name:'Ukraine', flag:'🇺🇦', cit:18, eff:17, vat:20, appliesTo:'Corporate profits', note:'18% standard rate. Diia City special regime: 9% CIT or 5% withholding on distributed profits for qualifying IT companies.' },
-  { name:'United Kingdom', flag:'🇬🇧', cit:25, eff:22, vat:20, appliesTo:'Corporate profits', note:'25% main rate (19% for profits under £50k). Video Games Tax Relief (VGTR) offers up to 25% of qualifying UK core costs.' },
+  { name:'Albania', flag:'🇦🇱', vat:20,
+    company:    { rate:15, eff:15, appliesTo:'Corporate profits', note:'15% standard rate. Small businesses with turnover under ALL 14M pay 0% until 2029.' },
+    individual: { rate:23, eff:18, appliesTo:'Personal income (progressive)', note:'Progressive 0–23%. Self-employed social contributions are mostly based on the minimum wage, so they stay low.' } },
+  { name:'Austria', flag:'🇦🇹', vat:20,
+    company:    { rate:23, eff:23, appliesTo:'Corporate profits', note:'23% since 2024 (down from 25%). R&D premium of 14% on qualifying expenditure.' },
+    individual: { rate:55, eff:35, appliesTo:'Personal income + social insurance (SVS)', note:'Progressive 0–55%. SVS social insurance adds ~27% of profit. A 15% basic profit allowance applies.' } },
+  { name:'Belgium', flag:'🇧🇪', vat:21,
+    company:    { rate:25, eff:20, appliesTo:'Corporate profits', note:'25% standard; 20% SME rate on the first €100k. Innovation Income Deduction (85%) can bring IP revenue as low as 3.75%.' },
+    individual: { rate:50, eff:40, appliesTo:'Personal income + social contributions', note:'Progressive 25–50%, plus municipal surcharge. Self-employed social contributions ~20.5%. Many devs incorporate once profitable.' } },
+  { name:'Bosnia & Herzegovina', flag:'🇧🇦', vat:17,
+    company:    { rate:10, eff:10, appliesTo:'Corporate profits', note:'10% flat rate, one of the lowest in Europe.' },
+    individual: { rate:10, eff:15, appliesTo:'Personal income + contributions', note:'10% flat income tax. Self-employed contributions vary by entity (FBiH / RS) and are often on a minimum base.' } },
+  { name:'Bulgaria', flag:'🇧🇬', vat:20,
+    company:    { rate:10, eff:10, appliesTo:'Corporate profits', note:'10% flat rate, one of the lowest in the EU (15% top-up for large multinational groups). Joins the euro in 2026.' },
+    individual: { rate:10, eff:20, appliesTo:'Personal income + social security', note:'10% flat tax with a 25% statutory expense deduction for freelancers. Social security ~28% on capped insurable income.' } },
+  { name:'Croatia', flag:'🇭🇷', vat:25,
+    company:    { rate:18, eff:10, appliesTo:'Corporate profits', note:'18% standard; 10% for companies with revenue under €1M.' },
+    individual: { rate:33, eff:30, appliesTo:'Personal income + contributions', note:'Local rates ~15–23% / 25–33% set by each city. Lump-sum "paušalni obrt" (revenue up to €60k) is far cheaper.' } },
+  { name:'Cyprus', flag:'🇨🇾', vat:19,
+    company:    { rate:15, eff:15, appliesTo:'Corporate profits', note:'Raised from 12.5% to 15% in 2026. IP Box (80% exemption on qualifying IP income) can bring game revenue to ~3%.' },
+    individual: { rate:35, eff:28, appliesTo:'Personal income + social insurance', note:'Tax-free threshold raised to €22k in 2026, top rate 35%. Self-employed social insurance ~16.6% + GHS health 4%.' } },
+  { name:'Czech Republic', flag:'🇨🇿', vat:21,
+    company:    { rate:21, eff:21, appliesTo:'Corporate profits', note:'21% since 2024. R&D super-deduction of 100–200% available. Growing game dev scene.' },
+    individual: { rate:23, eff:15, appliesTo:'Personal income (flat-rate regime)', note:'15% / 23%. Most freelancers use the flat-rate tax (paušální daň): one monthly payment covering tax, social and health, by revenue band.' } },
+  { name:'Denmark', flag:'🇩🇰', vat:25,
+    company:    { rate:22, eff:22, appliesTo:'Corporate profits', note:'22% flat rate. Participation exemption on dividends and gains from subsidiary shares.' },
+    individual: { rate:52, eff:37, appliesTo:'Personal income + labour market tax', note:'Top marginal ~52% incl. 8% labour market contribution (AM-bidrag). Company scheme (virksomhedsordningen) can defer tax.' } },
+  { name:'Estonia', flag:'🇪🇪', vat:24,
+    company:    { rate:0, eff:2, appliesTo:'Distributed profits (+ 2% security tax)', note:'0% on retained profits; 22% (22/78) when distributed. A 2% security tax on company profit applies 2026–2028. Planned rise to 24% was cancelled.' },
+    individual: { rate:22, eff:35, appliesTo:'Personal income + social tax', note:'22% flat. Sole traders (FIE) also pay 33% social tax, which makes it costly. The entrepreneur account taxes turnover at 20% instead.' } },
+  { name:'Finland', flag:'🇫🇮', vat:25.5,
+    company:    { rate:20, eff:20, appliesTo:'Corporate profits', note:'20% flat rate. Extra 50% R&D deduction on qualifying expenses (since 2023).' },
+    individual: { rate:52, eff:38, appliesTo:'Personal income + YEL pension', note:'State + municipal tax, top marginal ~52%. Self-employed YEL pension insurance ~24% of confirmed income.' } },
+  { name:'France', flag:'🇫🇷', vat:20,
+    company:    { rate:25, eff:20, appliesTo:'Corporate profits', note:'25% standard; 15% SME rate on the first €42.5k. Video Game Tax Credit (CIJV) offsets 30% of eligible development costs.' },
+    individual: { rate:45, eff:28, appliesTo:'Revenue (micro-entrepreneur)', note:'Micro-entrepreneur regime: social contributions ~26% of revenue + income tax (2.2% flat option). Above micro limits, progressive up to 45%.' } },
+  { name:'Germany', flag:'🇩🇪', vat:19,
+    company:    { rate:15, eff:30, appliesTo:'Corporate profits (+ trade tax)', note:'Federal CIT 15% + solidarity surcharge + local trade tax (Gewerbesteuer) ≈ 30% combined. A gradual CIT cut is planned from 2028 to 2032.' },
+    individual: { rate:45, eff:35, appliesTo:'Personal income + health insurance', note:'Progressive 14–45%. Self-employed pay their own health/care insurance (~19%). Trade tax mostly credited against income tax.' } },
+  { name:'Greece', flag:'🇬🇷', vat:24,
+    company:    { rate:22, eff:22, appliesTo:'Corporate profits', note:'22% standard rate. Investment incentives available for tech companies.' },
+    individual: { rate:44, eff:30, appliesTo:'Personal income + EFKA', note:'Progressive 9–44%. Self-employed EFKA contributions are a fixed monthly amount by category. Minimum presumed income rules apply.' } },
+  { name:'Hungary', flag:'🇭🇺', vat:27,
+    company:    { rate:9, eff:9, appliesTo:'Corporate profits (+ local business tax)', note:'Lowest CIT in the EU at 9% (15% top-up for large groups). Local business tax up to 2% of adjusted revenue. Highest VAT in the EU at 27%.' },
+    individual: { rate:15, eff:24, appliesTo:'Personal income + social contributions', note:'15% flat. Flat-rate taxation (átalányadó) with 40% deemed costs is popular; social contributions ~31.5% on the taxable part.' } },
+  { name:'Iceland', flag:'🇮🇸', vat:24,
+    company:    { rate:20, eff:20, appliesTo:'Corporate profits', note:'20% (back from a temporary 21% in 2024). 35% R&D tax credit on qualifying costs.' },
+    individual: { rate:46, eff:38, appliesTo:'Personal income (state + municipal)', note:'Three brackets ~31–46% incl. municipal tax, plus pension and insurance levies for the self-employed.' } },
+  { name:'Ireland', flag:'🇮🇪', vat:23,
+    company:    { rate:12.5, eff:12.5, appliesTo:'Corporate profits', note:'12.5% on trading income (15% for large groups). R&D credit (30%) and Digital Games Tax Credit (32% of costs).' },
+    individual: { rate:40, eff:18, appliesTo:'Personal income + USC + PRSI', note:'20% / 40% plus USC (up to 8%) and PRSI (~4.2%). Generous tax credits keep moderate incomes fairly low.' } },
+  { name:'Italy', flag:'🇮🇹', vat:22,
+    company:    { rate:24, eff:28, appliesTo:'Corporate profits (+ IRAP)', note:'24% IRES + 3.9% IRAP regional tax. Patent Box (110% super-deduction) available for IP costs.' },
+    individual: { rate:43, eff:29, appliesTo:'Revenue (forfettario regime)', note:'Flat-rate "forfettario" up to €85k revenue: 15% (5% first 5 years) on 78% of revenue + INPS ~26%. Otherwise progressive up to 43% + local surcharges.' } },
+  { name:'Latvia', flag:'🇱🇻', vat:21,
+    company:    { rate:0, eff:0, appliesTo:'Distributed profits only', note:'Like Estonia: 0% on retained earnings, 20% (20/80) when distributed. Good for reinvesting studio revenue.' },
+    individual: { rate:33, eff:40, appliesTo:'Personal income + social tax', note:'25.5% / 33% income tax. Self-employed social tax ~31% of income makes it expensive; most devs use a company.' } },
+  { name:'Lithuania', flag:'🇱🇹', vat:21,
+    company:    { rate:17, eff:10, appliesTo:'Corporate profits', note:'Raised to 17% in 2026. Small companies (<10 staff, <€300k revenue) pay 7% (0% in the first year).' },
+    individual: { rate:15, eff:22, appliesTo:'Business income + social/health', note:'Individual activity: 30% deemed expenses, then 5–15% tax and ~19.5% social/health contributions on 90% of profit.' } },
+  { name:'Luxembourg', flag:'🇱🇺', vat:17,
+    company:    { rate:16, eff:21, appliesTo:'Corporate profits (+ municipal)', note:'CIT cut to 16% in 2025 (14% under €175k profit). Municipal business tax adds ~6.75%. IP regime: 80% exemption on qualifying IP income.' },
+    individual: { rate:42, eff:35, appliesTo:'Personal income + social contributions', note:'Progressive up to 42% (+ solidarity surcharge). Self-employed social contributions ~25%.' } },
+  { name:'Malta', flag:'🇲🇹', vat:18,
+    company:    { rate:35, eff:5, appliesTo:'Corporate profits (refund system)', note:'Nominal 35%, but shareholder refunds bring it to ~5%. Since 2025 companies can instead opt for a 15% final rate.' },
+    individual: { rate:35, eff:28, appliesTo:'Personal income + social security', note:'Progressive 0–35%. Self-employed social security 15%, capped.' } },
+  { name:'Montenegro', flag:'🇲🇪', vat:21,
+    company:    { rate:15, eff:9, appliesTo:'Corporate profits (progressive)', note:'Progressive 9% / 12% / 15% (9% up to €100k profit). EU candidate country.' },
+    individual: { rate:15, eff:20, appliesTo:'Personal income + contributions', note:'Progressive 0–15%. Pension contributions ~20%; health contributions abolished in 2022.' } },
+  { name:'Netherlands', flag:'🇳🇱', vat:21,
+    company:    { rate:25.8, eff:19, appliesTo:'Corporate profits', note:'19% on the first €200k, 25.8% above. Innovation Box can lower the rate to 9% on IP income.' },
+    individual: { rate:49.5, eff:25, appliesTo:'Personal income (box 1)', note:'~36–49.5%. Entrepreneur deductions (self-employed allowance, 12.7% SME profit exemption) and income-based health levy.' } },
+  { name:'Norway', flag:'🇳🇴', vat:25,
+    company:    { rate:22, eff:22, appliesTo:'Corporate profits', note:'22% flat rate. SkatteFUNN R&D tax credit of 19% of qualifying costs.' },
+    individual: { rate:47, eff:33, appliesTo:'Personal income + national insurance', note:'22% base + bracket tax, top marginal ~47%. Self-employed national insurance ~10.8%.' } },
+  { name:'Poland', flag:'🇵🇱', vat:23,
+    company:    { rate:19, eff:12, appliesTo:'Corporate profits', note:'19% standard; 9% for small taxpayers (revenue below €2M). Game developer relief (ulga dla twórców gier) adds a 50% cost deduction.' },
+    individual: { rate:32, eff:28, appliesTo:'Business income + ZUS + health', note:'Options: 12–32% scale, 19% flat, or lump-sum (ryczałt) on revenue. ZUS social ~PLN 1,900/month plus a health levy. IP Box: 5%.' } },
+  { name:'Portugal', flag:'🇵🇹', vat:23,
+    company:    { rate:19, eff:17, appliesTo:'Corporate profits', note:'Cut to 19% in 2026 (planned 17% by 2028); 15% for SMEs on the first €50k. SIFIDE II R&D credit up to 82.5%.' },
+    individual: { rate:48, eff:32, appliesTo:'Personal income (simplified regime)', note:'Simplified regime taxes 75% of service income at progressive rates up to 48%. Social security 21.4% on 70% of income. IRS Jovem helps under-35s.' } },
+  { name:'Romania', flag:'🇷🇴', vat:21,
+    company:    { rate:16, eff:1, appliesTo:'Revenue (micro-company) / profits', note:'Micro-companies pay 1% of revenue (threshold cut to €100k in 2026). Above that, 16% on profit. VAT rose to 21% in Aug 2025.' },
+    individual: { rate:10, eff:28, appliesTo:'Personal income + CAS + CASS', note:'10% flat income tax as a PFA, plus pension CAS (25%, capped base) and health CASS (10%). Most devs use a micro-company.' } },
+  { name:'Serbia', flag:'🇷🇸', vat:20,
+    company:    { rate:15, eff:15, appliesTo:'Corporate profits', note:'15% flat rate. IP Box: 80% deduction on qualifying IP income.' },
+    individual: { rate:10, eff:15, appliesTo:'Lump-sum or business income', note:'Lump-sum (paušal) entrepreneurs pay a fixed monthly amount set by the tax office; otherwise 10% + ~35% contributions on profit.' } },
+  { name:'Slovakia', flag:'🇸🇰', vat:23,
+    company:    { rate:24, eff:21, appliesTo:'Corporate profits (tiered)', note:'Since 2025: 10% up to €100k revenue, 21% up to €5M, 24% above. VAT rose to 23% in 2025.' },
+    individual: { rate:25, eff:22, appliesTo:'Personal income + social/health', note:'19% / 25%. Self-employed can claim 60% flat expenses (capped). Social ~33% and health 16% on a reduced base.' } },
+  { name:'Slovenia', flag:'🇸🇮', vat:22,
+    company:    { rate:22, eff:22, appliesTo:'Corporate profits', note:'Temporarily 22% (2024–2028), up from 19%. R&D relief of 100% on qualifying expenses.' },
+    individual: { rate:50, eff:22, appliesTo:'Personal income (normirani s.p.)', note:'Flat-rate sole trader (normirani s.p.): 80% deemed expenses, so ~4% tax on revenue, plus social contributions.' } },
+  { name:'Spain', flag:'🇪🇸', vat:21,
+    company:    { rate:25, eff:22, appliesTo:'Corporate profits', note:'25% standard; micro-companies (<€1M turnover) pay ~21%, phasing to 17–20% by 2029. New companies 15%. Canary Islands 4%.' },
+    individual: { rate:47, eff:32, appliesTo:'Personal income (IRPF) + autónomo fee', note:'IRPF progressive up to ~47% (varies by region). Autónomo social security is a monthly fee by income bracket (~€200–590).' } },
+  { name:'Sweden', flag:'🇸🇪', vat:25,
+    company:    { rate:20.6, eff:20.6, appliesTo:'Corporate profits', note:'20.6% flat rate. No tax on gains from business-related shares (näringsbetingade andelar).' },
+    individual: { rate:52, eff:40, appliesTo:'Personal income + self-employment fees', note:'Municipal ~32% + 20% state tax above the threshold. Self-employment contributions (egenavgifter) ~29%.' } },
+  { name:'Switzerland', flag:'🇨🇭', vat:8.1,
+    company:    { rate:8.5, eff:19, appliesTo:'Corporate profits (federal + cantonal)', note:'Federal 8.5%; with cantonal/communal taxes ~12–21% depending on canton. Zug and Nidwalden are among the lowest.' },
+    individual: { rate:40, eff:22, appliesTo:'Personal income (federal + cantonal)', note:'Federal up to 11.5% plus cantonal/communal tax; top combined ~22–45% by canton. AHV/IV/EO social ~10% for self-employed.' } },
+  { name:'Ukraine', flag:'🇺🇦', vat:20,
+    company:    { rate:18, eff:18, appliesTo:'Corporate profits', note:'18% standard. Diia City regime: 9% CIT or 5% tax on distributed profits for qualifying IT companies.' },
+    individual: { rate:5, eff:8, appliesTo:'Revenue (FOP simplified tax)', note:'FOP group 3: 5% of revenue + 1% military levy + fixed social contribution (22% of minimum wage). Very common for devs.' } },
+  { name:'United Kingdom', flag:'🇬🇧', vat:20,
+    company:    { rate:25, eff:22, appliesTo:'Corporate profits', note:'25% main rate (19% under £50k, marginal relief between). Video Games Expenditure Credit: 34% of qualifying UK costs.' },
+    individual: { rate:45, eff:18, appliesTo:'Personal income + Class 4 NIC', note:'Sole trader: 20/40/45% after the £12,570 allowance, plus Class 4 National Insurance (6% / 2%).' } },
   // Americas
-  { name:'Argentina', flag:'🇦🇷', cit:35, eff:33, vat:21, appliesTo:'Corporate profits', note:'35% rate. Complex tax environment with additional levies. Currency controls complicate international transactions.' },
-  { name:'Brazil', flag:'🇧🇷', cit:15, eff:34, vat:null, appliesTo:'Corporate profits (+ CSLL + surcharge)', note:'15% IRPJ + 10% surcharge on profits above R$240k + 9% CSLL = ~34% effective. Complex system with PIS/COFINS on revenue.' },
-  { name:'Canada', flag:'🇨🇦', cit:15, eff:26, vat:5, appliesTo:'Corporate profits (federal + provincial)', note:'15% federal + ~10% provincial = ~26% combined. SR&ED tax credit (15–35%) for R&D. Quebec offers 37.5% refundable tax credit for game development.' },
-  { name:'Chile', flag:'🇨🇱', cit:27, eff:25, vat:19, appliesTo:'Corporate profits', note:'27% rate. Stable business environment; growing tech sector.' },
-  { name:'Colombia', flag:'🇨🇴', cit:35, eff:32, vat:19, appliesTo:'Corporate profits', note:'35% standard rate. Various free trade zones offer reduced rates.' },
-  { name:'Mexico', flag:'🇲🇽', cit:30, eff:28, vat:16, appliesTo:'Corporate profits', note:'30% flat rate. IMMEX program and free trade zone benefits available for qualifying businesses.' },
-  { name:'United States', flag:'🇺🇸', cit:21, eff:27, vat:null, appliesTo:'Corporate profits (federal + state)', note:'21% federal; combined with state taxes reaches ~27% average. No federal VAT; state sales tax varies (0–10%). Section 199A deduction available for pass-throughs.' },
-  { name:'Uruguay', flag:'🇺🇾', cit:25, eff:23, vat:22, appliesTo:'Corporate profits', note:'25% standard rate. Free trade zones offer 0% CIT for qualifying companies. Territorial tax system.' },
+  { name:'Argentina', flag:'🇦🇷', vat:21,
+    company:    { rate:35, eff:25, appliesTo:'Corporate profits (tiered)', note:'Tiered 25% / 30% / 35% by profit. Currency controls complicate international payments.' },
+    individual: { rate:35, eff:10, appliesTo:'Monotributo (fixed monthly)', note:'Monotributo: one fixed monthly payment covering tax and social security, by revenue category. Popular with freelancers exporting services.' } },
+  { name:'Brazil', flag:'🇧🇷', vat:null,
+    company:    { rate:34, eff:8, appliesTo:'Revenue (Simples Nacional) / profits', note:'Small companies use Simples Nacional: ~6–15% of revenue, with some taxes exempt on exports. Larger ones: IRPJ + CSLL ≈ 34% on profit. Consumption tax reform (CBS/IBS) phases in 2026–2033.' },
+    individual: { rate:27.5, eff:30, appliesTo:'Personal income (carnê-leão) + INSS', note:'Foreign income paid monthly via carnê-leão, up to 27.5% (new exemption up to R$5k/month from 2026). INSS 20%, capped. Most devs open a company instead.' } },
+  { name:'Canada', flag:'🇨🇦', vat:5,
+    company:    { rate:15, eff:12, appliesTo:'Corporate profits (federal + provincial)', note:'Small business rate ~9% federal + 2–3% provincial on the first C$500k (CCPC). General ~26%. SR&ED and provincial game credits (Quebec, Ontario, BC).' },
+    individual: { rate:33, eff:27, appliesTo:'Personal income (federal + provincial) + CPP', note:'Federal 14–33% plus provincial tax (top combined ~44–54%). Self-employed pay both halves of CPP (~11.9%).' } },
+  { name:'Chile', flag:'🇨🇱', vat:19,
+    company:    { rate:27, eff:25, appliesTo:'Corporate profits', note:'27% general; Pro-Pyme regime 25% for SMEs.' },
+    individual: { rate:40, eff:15, appliesTo:'Personal income (boletas de honorarios)', note:'Freelance fees have a withholding (~15%) that also funds social security; final tax via the progressive 0–40% global tax.' } },
+  { name:'Colombia', flag:'🇨🇴', vat:19,
+    company:    { rate:35, eff:33, appliesTo:'Corporate profits', note:'35% standard. The SIMPLE regime taxes small businesses on revenue (~1–8%). Free trade zones offer 20%.' },
+    individual: { rate:39, eff:25, appliesTo:'Personal income + social security', note:'Progressive 0–39%, with 25% exempt labour income. Self-employed social security ~28.5% on 40% of income.' } },
+  { name:'Mexico', flag:'🇲🇽', vat:16,
+    company:    { rate:30, eff:30, appliesTo:'Corporate profits', note:'30% flat rate. RESICO for small companies is cash-basis but still 30%.' },
+    individual: { rate:35, eff:2, appliesTo:'Revenue (RESICO)', note:'RESICO for individuals earning under MXN 3.5M: 1–2.5% of revenue. Otherwise progressive up to 35%. Social security (IMSS) is voluntary.' } },
+  { name:'United States', flag:'🇺🇸', vat:null,
+    company:    { rate:21, eff:26, appliesTo:'Corporate profits (federal + state)', note:'C-corp: 21% federal + state ≈ 25.6% average. Most indies use a pass-through LLC instead (see Individual). No federal VAT.' },
+    individual: { rate:37, eff:24, appliesTo:'Personal income + self-employment tax', note:'Federal 10–37% + state (0–13%) + 15.3% self-employment tax. 20% QBI deduction (Section 199A) made permanent in 2025. Also applies to single-member LLCs.' } },
+  { name:'Uruguay', flag:'🇺🇾', vat:22,
+    company:    { rate:25, eff:23, appliesTo:'Corporate profits', note:'25% IRAE. Free trade zones offer 0% CIT for qualifying companies. Territorial system.' },
+    individual: { rate:36, eff:20, appliesTo:'Personal income (IRPF) + BPS', note:'Progressive IRPF up to 36% on professional income, after a 30% deemed expense, plus BPS social security.' } },
   // Asia-Pacific
-  { name:'Australia', flag:'🇦🇺', cit:30, eff:27, vat:10, appliesTo:'Corporate profits', note:'30% standard; 25% for small business (turnover under AUD 50M). R&D Tax Incentive: 43.5% refundable offset for eligible companies.' },
-  { name:'China', flag:'🇨🇳', cit:25, eff:23, vat:13, appliesTo:'Corporate profits', note:'25% standard; 15% for High-Tech Enterprise status (common for game companies). VAT 6% for services, 13% for goods.' },
-  { name:'Hong Kong', flag:'🇭🇰', cit:16.5, eff:14, vat:null, appliesTo:'Corporate profits', note:'16.5% standard; 8.25% on first HKD 2M. No VAT/GST. Territorial tax system — offshore income may be exempt.' },
-  { name:'India', flag:'🇮🇳', cit:22, eff:25, vat:18, appliesTo:'Corporate profits (+ surcharges)', note:'22% base + surcharges = ~25%. New manufacturing companies: 15%. GST 18% on digital services.' },
-  { name:'Indonesia', flag:'🇮🇩', cit:22, eff:21, vat:11, appliesTo:'Corporate profits', note:'22% standard rate. Listed companies get 3% discount. Large gaming market.' },
-  { name:'Japan', flag:'🇯🇵', cit:23.2, eff:30, vat:10, appliesTo:'Corporate profits (+ local taxes)', note:'23.2% national CIT + local taxes = ~30–34% combined. 10% consumption tax. One of the world\'s largest game markets.' },
-  { name:'Malaysia', flag:'🇲🇾', cit:24, eff:22, vat:8, appliesTo:'Corporate profits', note:'24% standard; 17% for SMEs on first MYR 600k. Multimedia Super Corridor (MSC) status offers tax exemptions for qualifying digital companies.' },
-  { name:'New Zealand', flag:'🇳🇿', cit:28, eff:26, vat:15, appliesTo:'Corporate profits', note:'28% flat rate. No capital gains tax in most cases. Screen Production Grant available for qualifying projects.' },
-  { name:'Philippines', flag:'🇵🇭', cit:25, eff:23, vat:12, appliesTo:'Corporate profits', note:'25% standard; 20% for small businesses. PEZA economic zone companies may qualify for 5% preferential rate.' },
-  { name:'Singapore', flag:'🇸🇬', cit:17, eff:14, vat:9, appliesTo:'Corporate profits', note:'17% headline; effective rate lower with startup exemptions (75% on first SGD 100k for 3 years). No capital gains tax. Major Asian game dev hub.' },
-  { name:'South Korea', flag:'🇰🇷', cit:24, eff:23, vat:10, appliesTo:'Corporate profits', note:'24% on income over KRW 20B; lower brackets for smaller companies. R&D tax credits up to 40% for SMEs. Thriving game industry.' },
-  { name:'Taiwan', flag:'🇹🇼', cit:20, eff:19, vat:5, appliesTo:'Corporate profits', note:'20% flat rate. One of the lowest VAT rates in Asia at 5%. Strong IP protection.' },
-  { name:'Thailand', flag:'🇹🇭', cit:20, eff:19, vat:7, appliesTo:'Corporate profits', note:'20% standard rate; 15% for listed companies. BOI promotion can reduce rate to 0% for qualifying digital businesses.' },
-  { name:'Vietnam', flag:'🇻🇳', cit:20, eff:19, vat:10, appliesTo:'Corporate profits', note:'20% standard; 10% for certain hi-tech companies in designated zones. Growing game dev market.' },
+  { name:'Australia', flag:'🇦🇺', vat:10,
+    company:    { rate:30, eff:25, appliesTo:'Corporate profits', note:'30% standard; 25% for base-rate entities (turnover under A$50M). Digital Games Tax Offset: 30% of qualifying spend (A$500k+).' },
+    individual: { rate:45, eff:20, appliesTo:'Personal income + Medicare levy', note:'Sole trader: 0–45% (low bracket cut to 15% from July 2026) plus 2% Medicare levy. No compulsory super for the self-employed.' } },
+  { name:'China', flag:'🇨🇳', vat:6,
+    company:    { rate:25, eff:5, appliesTo:'Corporate profits', note:'25% standard; small low-profit enterprises pay an effective 5% on profit up to CNY 3M; High-Tech Enterprises 15%. VAT 6% on services.' },
+    individual: { rate:45, eff:16, appliesTo:'Personal income (comprehensive)', note:'Royalty income joins comprehensive income (3–45%) after a 20% deduction. Social insurance is flexible for freelancers.' } },
+  { name:'Hong Kong', flag:'🇭🇰', vat:null,
+    company:    { rate:16.5, eff:14, appliesTo:'Corporate profits', note:'16.5%; 8.25% on the first HK$2M. No VAT/GST. Territorial: offshore income may be exempt.' },
+    individual: { rate:17, eff:9, appliesTo:'Profits tax (unincorporated)', note:'Unincorporated business: 15% profits tax (7.5% on the first HK$2M). MPF 5%, capped at HK$18k/year.' } },
+  { name:'India', flag:'🇮🇳', vat:18,
+    company:    { rate:22, eff:25, appliesTo:'Corporate profits (+ surcharges)', note:'22% concessional regime + surcharge + cess ≈ 25.2%. GST 18% on digital services.' },
+    individual: { rate:30, eff:6, appliesTo:'Personal income (presumptive)', note:'New regime: 0% up to ₹4L, up to 30% above ₹24L. Presumptive taxation (44ADA / 44AD) taxes only 50% or less of receipts, so the effective rate is low.' } },
+  { name:'Indonesia', flag:'🇮🇩', vat:12,
+    company:    { rate:22, eff:11, appliesTo:'Corporate profits', note:'22% standard; 50% rate cut on the portion of revenue up to IDR 4.8bn (≈11%) for SMEs. VAT nominally 12%, effectively 11% on most goods.' },
+    individual: { rate:35, eff:1, appliesTo:'Revenue (final tax)', note:'Individual SMEs with turnover under IDR 4.8bn can pay a 0.5% final tax on revenue (first IDR 500M exempt). Otherwise 5–35%.' } },
+  { name:'Japan', flag:'🇯🇵', vat:10,
+    company:    { rate:23.2, eff:25, appliesTo:'Corporate profits (+ local taxes)', note:'23.2% national + local ≈ 30% combined; SMEs pay 15% national on the first ¥8M (~25% combined). Defence surtax from 2026 for larger companies.' },
+    individual: { rate:45, eff:28, appliesTo:'Personal income + resident tax + NHI', note:'National 5–45% + 10% resident tax + 2.1% reconstruction surtax. Business tax 5% above ¥2.9M, plus National Health Insurance and pension.' } },
+  { name:'Malaysia', flag:'🇲🇾', vat:8,
+    company:    { rate:24, eff:17, appliesTo:'Corporate profits', note:'24% standard; SMEs pay 15% on the first RM150k, 17% up to RM600k. MD status offers incentives for digital companies. SST service tax 8%.' },
+    individual: { rate:30, eff:16, appliesTo:'Personal income (progressive)', note:'Resident rates 0–30% with generous reliefs.' } },
+  { name:'New Zealand', flag:'🇳🇿', vat:15,
+    company:    { rate:28, eff:28, appliesTo:'Corporate profits', note:'28% flat rate. Game Development Sector Rebate: 20% of qualifying NZ spend.' },
+    individual: { rate:39, eff:21, appliesTo:'Personal income + ACC levy', note:'Progressive 10.5–39% plus ACC earner levy (~1.7%).' } },
+  { name:'Philippines', flag:'🇵🇭', vat:12,
+    company:    { rate:25, eff:20, appliesTo:'Corporate profits', note:'25% standard; 20% for small companies (taxable income ≤ PHP 5M). VAT applies to digital services since 2025.' },
+    individual: { rate:35, eff:10, appliesTo:'Revenue (8% option)', note:'Self-employed with revenue ≤ PHP 3M can elect 8% on gross revenue above PHP 250k. Otherwise 0–35%. SSS and PhilHealth extra.' } },
+  { name:'Singapore', flag:'🇸🇬', vat:9,
+    company:    { rate:17, eff:14, appliesTo:'Corporate profits', note:'17% headline, lower with partial exemptions (75% on the first S$10k, 50% on the next S$190k). No capital gains tax.' },
+    individual: { rate:24, eff:11, appliesTo:'Personal income + MediSave', note:'Resident rates 0–24%. Self-employed must contribute to MediSave (up to ~10.5%).' } },
+  { name:'South Korea', flag:'🇰🇷', vat:10,
+    company:    { rate:25, eff:13, appliesTo:'Corporate profits (progressive)', note:'Rates rose 1 point in 2026: 10% / 20% / 22% / 25% by bracket (+10% local tax). SME R&D credits up to 25%.' },
+    individual: { rate:45, eff:22, appliesTo:'Personal income + local tax + NHI', note:'Progressive 6–45% plus 10% local income tax. National Health Insurance and pension for the self-employed.' } },
+  { name:'Taiwan', flag:'🇹🇼', vat:5,
+    company:    { rate:20, eff:20, appliesTo:'Corporate profits', note:'20% flat rate (exempt under TWD 120k). 5% business tax (VAT), among the lowest in Asia.' },
+    individual: { rate:40, eff:12, appliesTo:'Personal income (progressive)', note:'Progressive 5–40%, plus NHI premiums.' } },
+  { name:'Thailand', flag:'🇹🇭', vat:7,
+    company:    { rate:20, eff:12, appliesTo:'Corporate profits', note:'20% standard; SMEs pay 0% on the first THB 300k and 15% up to THB 3M. BOI promotion can give 0% for digital businesses.' },
+    individual: { rate:35, eff:14, appliesTo:'Personal income (progressive)', note:'Progressive 0–35%. Foreign income remitted to Thailand is taxable since 2024.' } },
+  { name:'Vietnam', flag:'🇻🇳', vat:10,
+    company:    { rate:20, eff:15, appliesTo:'Corporate profits', note:'20% standard. New CIT law (2025): 15% for revenue under VND 3bn, 17% up to VND 50bn.' },
+    individual: { rate:35, eff:7, appliesTo:'Revenue (household business)', note:'Household businesses pay presumptive tax on revenue (exempt under VND 500M from 2026). Otherwise progressive 5–35%.' } },
   // Middle East & Africa
-  { name:'Israel', flag:'🇮🇱', cit:23, eff:20, vat:17, appliesTo:'Corporate profits', note:'23% standard. Preferred Enterprise status reduces rate to 7.5–16% depending on location. Strong tech ecosystem.' },
-  { name:'Saudi Arabia', flag:'🇸🇦', cit:20, eff:19, vat:15, appliesTo:'Corporate profits (foreign)', note:'20% for foreign companies; 0% for Saudi/GCC nationals. VAT raised to 15% in 2020. NEOM and special zones may offer incentives.' },
-  { name:'South Africa', flag:'🇿🇦', cit:27, eff:25, vat:15, appliesTo:'Corporate profits', note:'27% rate (reduced from 28% in 2023). SBC small business corporation regime offers graduated rates.' },
-  { name:'UAE', flag:'🇦🇪', cit:9, eff:9, vat:5, appliesTo:'Corporate profits (above AED 375k threshold)', note:'9% introduced June 2023 on profits above AED 375k (~$100k). Free zone companies may qualify for 0% rate. Very low VAT at 5%.' },
+  { name:'Israel', flag:'🇮🇱', vat:18,
+    company:    { rate:23, eff:23, appliesTo:'Corporate profits', note:'23% standard. Preferred Technology Enterprise: 7.5–12%. VAT rose to 18% in 2025.' },
+    individual: { rate:50, eff:27, appliesTo:'Personal income + National Insurance', note:'Progressive 10–47% + 3% surtax on high incomes. Self-employed National Insurance and health ~6–18% by bracket.' } },
+  { name:'Saudi Arabia', flag:'🇸🇦', vat:15,
+    company:    { rate:20, eff:20, appliesTo:'Corporate profits (foreign-owned)', note:'20% for foreign-owned share; Saudi/GCC-owned share pays 2.5% Zakat instead.' },
+    individual: { rate:0, eff:3, appliesTo:'Zakat (Saudi/GCC nationals)', note:'No personal income tax. Saudi/GCC nationals doing business pay 2.5% Zakat; foreign individuals doing business pay 20% income tax.' } },
+  { name:'South Africa', flag:'🇿🇦', vat:15,
+    company:    { rate:27, eff:18, appliesTo:'Corporate profits', note:'27% standard. Small Business Corporations pay 0–27% on a sliding scale. Turnover tax for micro businesses (<R1M).' },
+    individual: { rate:45, eff:26, appliesTo:'Personal income (provisional tax)', note:'Progressive 18–45%, paid via provisional tax. Micro businesses (<R1M turnover) can choose turnover tax (0–3%).' } },
+  { name:'UAE', flag:'🇦🇪', vat:5,
+    company:    { rate:9, eff:5, appliesTo:'Corporate profits (above AED 375k)', note:'0% up to AED 375k, 9% above. Small Business Relief (revenue ≤ AED 3M) available until end of 2026. Free zones can qualify for 0%.' },
+    individual: { rate:0, eff:0, appliesTo:'No personal income tax', note:'No personal income tax. Individuals with business turnover above AED 1M fall under the 9% corporate tax.' } },
 ];
 
 // --- Searchable dropdown ---
 let taxSelectedIdx = 0;
 let taxSliderOverride = false;
+let taxEntity = 'company'; // 'company' or 'individual'
+const TIP_RATE_COMPANY = 'The headline rate a company pays on its profit (revenue minus costs), as set by law. Many countries charge small companies less, so the effective rate below can be lower.';
+const TIP_RATE_INDIVIDUAL = 'The highest personal income tax bracket. Only income above each threshold is taxed at the higher rates, so most indie devs pay well below this.';
+
+// The selected country's profile for the current Company / Individual mode (null for the placeholder)
+function taxProfile(c) { return c[taxEntity]; }
+
+function setTaxEntity(entity) {
+  taxEntity = entity;
+  const isCompany = entity === 'company';
+  document.getElementById('entCompany').classList.toggle('on', isCompany);
+  document.getElementById('entIndividual').classList.toggle('on', !isCompany);
+  document.getElementById('taxCountryLabel').textContent = isCompany ? 'Country of incorporation' : 'Country of tax residence';
+  document.getElementById('taxRateLabel').textContent = isCompany ? 'Corporate income tax' : 'Top income tax rate';
+  document.getElementById('taxRateTip').textContent = isCompany ? TIP_RATE_COMPANY : TIP_RATE_INDIVIDUAL;
+  onTaxSelect(taxSelectedIdx);
+}
 
 function updateTaxSliderUI(val) {
   const slider = document.getElementById('taxSlider');
@@ -670,17 +927,17 @@ function onTaxSlider() {
   const slider = document.getElementById('taxSlider');
   const pct = (val / 100 * 100).toFixed(1) + '%';
   slider.style.background = `linear-gradient(to right, var(--accent) ${pct}, var(--bg3) ${pct})`;
-  const c = TAX_COUNTRIES[taxSelectedIdx];
-  taxSliderOverride = (c.eff !== null && val !== c.eff) || (c.eff === null && val !== 0);
+  const p = taxProfile(TAX_COUNTRIES[taxSelectedIdx]);
+  taxSliderOverride = val !== (p ? p.eff : 0);
   document.getElementById('taxResetBtn').style.display = (taxSliderOverride && taxSelectedIdx > 0) ? 'inline-block' : 'none';
   calc();
 }
 
 function resetTaxSlider() {
-  const c = TAX_COUNTRIES[taxSelectedIdx];
+  const p = taxProfile(TAX_COUNTRIES[taxSelectedIdx]);
   taxSliderOverride = false;
   document.getElementById('taxResetBtn').style.display = 'none';
-  updateTaxSliderUI(c.eff !== null ? c.eff : 0);
+  updateTaxSliderUI(p ? p.eff : 0);
   calc();
 }
 
@@ -738,11 +995,12 @@ function onTaxSelect(idx) {
   const c = TAX_COUNTRIES[idx];
   const label = c.flag ? c.flag + ' ' + c.name : c.name;
   document.getElementById('taxSelectedLabel').textContent = label;
-  document.getElementById('taxAppliesTo').textContent = c.appliesTo || '—';
-  document.getElementById('taxNote').textContent = c.note || '';
-  document.getElementById('taxCitRate').textContent = c.cit !== null ? c.cit + '%' : '—';
+  const p = taxProfile(c);
+  document.getElementById('taxAppliesTo').textContent = p ? p.appliesTo : '—';
+  document.getElementById('taxNote').textContent = p ? p.note : '';
+  document.getElementById('taxCitRate').textContent = p ? p.rate + '%' : '—';
   document.getElementById('taxVat').textContent = c.vat !== null ? c.vat + '%' : '—';
-  updateTaxSliderUI(c.eff !== null ? c.eff : 0);
+  updateTaxSliderUI(p ? p.eff : 0);
   calc();
 }
 
@@ -911,6 +1169,7 @@ function calc() {
 
 buildRegions();
 buildTaxDropdown();
+setTaxEntity('company');
 calc();
 
 // Init range gradients
